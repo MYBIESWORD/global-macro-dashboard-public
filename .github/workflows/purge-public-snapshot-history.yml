@@ -1,0 +1,90 @@
+name: Purge withdrawn public snapshot history
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/purge-public-snapshot-history.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  purge-public-history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout every branch and tag history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ github.token }}
+
+      - name: Rewrite history to remove every revision of the old snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --user git-filter-repo
+          export PATH="$HOME/.local/bin:$PATH"
+          git filter-repo --force --invert-paths --path data/public_snapshot.json
+
+          git remote remove origin 2>/dev/null || true
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+          mkdir -p data
+          cat > data/public_snapshot.json <<'JSON'
+          {
+            "schema_version": "1.1.0",
+            "release_status": "WITHHELD",
+            "research_status": "PUBLIC DATA DISABLED",
+            "research_status_id": "DATA PUBLIK DINONAKTIFKAN SEMENTARA",
+            "research_status_en": "PUBLIC DATA TEMPORARILY DISABLED",
+            "data_status": "UNAVAILABLE",
+            "generated_at_utc": null,
+            "as_of_utc": null,
+            "display_timezone": "Asia/Jakarta (WIB, UTC+7)",
+            "public_note_id": "Seluruh data publik dinonaktifkan sementara. Nilai kosong bukan berarti nol.",
+            "public_note_en": "All public data is temporarily disabled. Blank values do not mean zero.",
+            "approval": {
+              "status": "WITHDRAWN",
+              "scope": "All previous public data withdrawn; no release is authorized."
+            },
+            "pipeline_health": {
+              "overall_status": "DISABLED",
+              "accepted_critical_series": null,
+              "critical_series_count": null
+            },
+            "coverage": {
+              "market_instruments_ok": null,
+              "macro_series_ok": null,
+              "sector_proxy_groups": null
+            },
+            "source_snapshot_times": {},
+            "metrics": {
+              "gold_spot_usd_oz": {"value": null, "unit": "USD/ons"},
+              "dxy": {"value": null, "unit": "index"},
+              "us10y_nominal_pct": {"value": null, "unit": "%"},
+              "us10y_real_pct": {"value": null, "unit": "%"},
+              "vix": {"value": null, "unit": "index"},
+              "gold_etf_flow_usd": {"value": null, "unit": "USD"}
+            },
+            "market_watch": [],
+            "latest_research": null,
+            "release_policy": {
+              "owner_approval_required": true,
+              "standing_owner_approval_for_allowlisted_fields": false,
+              "source_and_timestamp_required": true,
+              "stale_data_must_be_labelled": true,
+              "private_pipeline_data_is_never_synced_automatically": true,
+              "public_data_release_paused": true
+            }
+          }
+          JSON
+
+          rm -f .github/workflows/purge-public-snapshot-history.yml
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Purge withdrawn public snapshot from repository history"
+          git push --force origin HEAD:refs/heads/main
+          git push --force --tags origin
