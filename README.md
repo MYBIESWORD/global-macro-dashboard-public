@@ -1,38 +1,38 @@
-# Public Research Dashboard
+# Dasbor Riset Publik
 
-This folder is the **publication surface only**. It is designed to be copied into a separate public repository (recommended name: \`global-macro-dashboard-public\`) and hosted as a static GitHub Pages site.
+Folder ini merupakan **halaman publikasi saja**. Isinya disalin ke repository publik terpisah bernama \`global-macro-dashboard-public\` dan dihosting sebagai situs statis melalui GitHub Pages.
 
-## Current state
+## Status saat ini
 
-- Front end: plain HTML, CSS and JavaScript; no build system or third-party runtime dependency.
-- Snapshot: deliberately empty and marked \`UNPUBLISHED\`.
-- Deployment: not enabled from this private core repository.
-- Public data: must be added only through an owner-approved release snapshot.
+- Antarmuka: HTML, CSS, dan JavaScript biasa; tanpa proses build atau dependensi runtime pihak ketiga.
+- Snapshot: sengaja masih kosong dan berstatus \`UNPUBLISHED\`.
+- Deployment: tidak diaktifkan dari repository inti yang bersifat privat.
+- Data publik: hanya boleh ditambahkan melalui snapshot rilis yang disetujui pemilik.
 
-## Why this folder is isolated
+## Mengapa folder ini dipisahkan
 
-The source repository contains internal research, pipeline artifacts, historical evidence and workflow configuration. Do **not** point a public website to the source repository's \`data/\`, \`.github/workflows/\`, scripts or research archives. Do not copy the private repository wholesale to a public repository.
+Repository sumber berisi riset internal, artefak pipeline, bukti historis, dan konfigurasi workflow. **Jangan** arahkan situs publik ke folder \`data/\`, \`.github/workflows/\`, skrip, atau arsip riset di repository sumber. Jangan menyalin seluruh repository privat ke repository publik.
 
-## Publishing procedure
+## Prosedur publikasi
 
-1. Create a separate public repository named \`global-macro-dashboard-public\`.
-2. Copy only the contents of this \`public-dashboard/\` folder to the root of that repository.
-3. Verify the snapshot is approved, has source URLs, observation timestamps, units and freshness labels.
-4. Run \`python scripts/validate_snapshot.py\` before publishing.
-5. In the public repository, enable GitHub Pages from the \`main\` branch and root folder.
-6. Open the published site on desktop and mobile; verify every value and source link.
-7. Record the public release commit and URL in the private core repository.
+1. Buat repository publik terpisah bernama \`global-macro-dashboard-public\`.
+2. Salin hanya isi folder \`public-dashboard/\` ke root repository tersebut.
+3. Pastikan snapshot telah disetujui dan memiliki URL sumber, timestamp observasi, satuan, serta label kebaruan data.
+4. Jalankan \`python scripts/validate_snapshot.py\` sebelum publikasi.
+5. Di repository publik, aktifkan GitHub Pages dari branch \`main\` dan folder root.
+6. Buka situs di desktop dan ponsel; periksa setiap nilai dan tautan sumber.
+7. Catat commit rilis publik dan URL-nya di repository inti privat.
 
-## Snapshot contract
+## Ketentuan snapshot
 
-See \`data/public_snapshot.json\` for the schema example. Null values mean unavailable/not published, never zero. Only fields explicitly defined in this schema may be exported. Never include secrets, account identifiers, private URLs, unpublished analysis, broker credentials or personal information.
+Lihat contoh skema di \`data/public_snapshot.json\`. Nilai null berarti tidak tersedia/belum diterbitkan, bukan nol. Hanya kolom yang secara eksplisit didefinisikan dalam skema ini yang boleh diekspor. Jangan pernah memasukkan rahasia, pengenal akun, URL privat, analisis yang belum diterbitkan, kredensial broker, atau informasi pribadi.
 
-## Local preview
+## Pratinjau lokal
 
-Run a local static web server from this folder, for example:
+Jalankan server web statis dari folder ini, misalnya:
 
 \`\`\`sh
 python -m http.server 8000
 \`\`\`
 
-Then open \`http://localhost:8000\`. Fetch-based loading may not work when opening the HTML directly as a file URL.
+Kemudian buka \`http://localhost:8000\`. Pemuatan berbasis fetch mungkin tidak berfungsi jika HTML dibuka langsung sebagai URL file.
