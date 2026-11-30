@@ -11,25 +11,25 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./" aria-label="Beranda Riset Makro Global">
+    <a class="brand" href="./" aria-label="Global Macro Research Home">
       <span class="brand-mark">GM</span>
-      <span><strong>MAKRO GLOBAL</strong><small>RISET INTERMARKET</small></span>
+      <span><strong data-i18n="brand">MAKRO GLOBAL</strong><small data-i18n="brandSub">RISET INTERMARKET</small></span>
     </a>
-    <nav aria-label="Navigasi utama">
-      <a href="#overview">Ikhtisar</a><a href="#markets">Pasar</a><a href="#research">Riset</a><a href="#methodology">Metodologi</a>
+    <nav aria-label="Main navigation">
+      <a href="#overview" data-i18n="navOverview">Ikhtisar</a><a href="#markets" data-i18n="navMarkets">Pasar</a><a href="#research" data-i18n="navResearch">Riset</a><a href="#methodology" data-i18n="navMethod">Metodologi</a>
     </nav>
-    <span class="edition">RILIS PUBLIK</span>
+    <div class="top-actions"><button id="language-toggle" class="language-toggle" type="button" aria-label="Switch language">EN</button><span class="edition" data-i18n="edition">RILIS PUBLIK</span></div>
   </header>
   <main class="page-shell">
     <section class="hero" id="overview">
       <div class="hero-copy">
-        <p class="eyebrow">ARUS MODAL · REZIM MAKRO · TRANSMISI KE EMAS</p>
-        <h1>Dasbor Makro Global &amp;<br><span>Intermarket</span></h1>
-        <p class="intro">Tampilan riset terstruktur untuk menelusuri bagaimana likuiditas, kondisi pendanaan, dan alokasi lintas aset dapat memengaruhi Emas (XAUUSD).</p>
+        <p class="eyebrow" data-i18n="heroEyebrow">ARUS MODAL · REZIM MAKRO · TRANSMISI KE EMAS</p>
+        <h1 data-i18n="heroTitle">Dasbor Makro Global &amp;<br><span>Intermarket</span></h1>
+        <p class="intro" data-i18n="intro">Tampilan riset terstruktur untuk menelusuri bagaimana likuiditas, kondisi pendanaan, dan alokasi lintas aset dapat memengaruhi Emas (XAUUSD).</p>
         <div class="hero-meta"><span id="release-pill" class="pill pill-hold">RILIS PUBLIK: BELUM DITERBITKAN</span><span id="as-of">Data per: belum diterbitkan</span></div>
       </div>
       <aside class="hero-panel">
-        <p class="eyebrow">STATUS RISET</p><div id="research-status" class="status-large">Menunggu persetujuan publikasi</div>
+        <p class="eyebrow" data-i18n="researchStatusLabel">STATUS RISET</p><div id="research-status" class="status-large">Menunggu persetujuan publikasi</div>
         <p id="release-note" class="muted">Belum ada observasi pasar yang ditampilkan kepada publik sebelum snapshot mendapat persetujuan pemilik dan lolos pemeriksaan kualitas data.</p>
         <div class="panel-rule"></div>
         <div class="panel-row"><span>Persetujuan pemilik</span><strong id="approval-status">Menunggu</strong></div>
@@ -37,7 +37,7 @@
       </aside>
     </section>
     <section class="section-block" aria-labelledby="metrics-heading">
-      <div class="section-heading"><div><p class="eyebrow">PANTAUAN PASAR</p><h2 id="metrics-heading">Indikator utama</h2></div><p class="section-note">Hanya data snapshot publik yang telah disetujui yang ditampilkan di sini. Nilai kosong berarti belum tersedia, bukan nol.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">PANTAUAN PASAR</p><h2 id="metrics-heading">Indikator utama</h2></div><p class="section-note" data-i18n="metricNote">Hanya data snapshot publik yang telah disetujui yang ditampilkan di sini. Nilai kosong berarti belum tersedia, bukan nol.</p></div>
       <div id="metric-grid" class="metric-grid" aria-live="polite">
         <article class="metric-card"><span>Harga Emas spot · XAUUSD</span><strong>—</strong><small>Menunggu rilis publik</small></article>
         <article class="metric-card"><span>Dolar AS · DXY</span><strong>—</strong><small>Menunggu rilis publik</small></article>
@@ -48,23 +48,23 @@
       </div>
     </section>
     <section class="section-block" id="markets">
-      <div class="section-heading"><div><p class="eyebrow">PEMANTAUAN LINTAS ASET</p><h2>Daftar pantauan intermarket</h2></div><p class="section-note">Harga, imbal hasil, arus dana, dan posisi pasar adalah jenis data yang berbeda dan tidak boleh disamakan.</p></div>
-      <div class="table-wrap"><table><thead><tr><th>Instrumen / kelompok data</th><th>Terbaru</th><th>Perubahan</th><th>Kebaruan data</th><th>Sumber</th></tr></thead><tbody id="market-table"><tr><td colspan="5" class="empty-cell">Belum ada observasi pasar publik yang disetujui.</td></tr></tbody></table></div>
+      <div class="section-heading"><div><p class="eyebrow">PEMANTAUAN LINTAS ASET</p><h2>Daftar pantauan intermarket</h2></div><p class="section-note" data-i18n="marketNote">Harga, imbal hasil, arus dana, dan posisi pasar adalah jenis data yang berbeda dan tidak boleh disamakan.</p></div>
+      <div class="table-wrap"><table><thead><tr><th data-i18n="thInstrument">Instrumen / kelompok data</th><th data-i18n="thLatest">Terbaru</th><th data-i18n="thChange">Perubahan</th><th data-i18n="thFreshness">Kebaruan data</th><th data-i18n="thSource">Sumber</th></tr></thead><tbody id="market-table"><tr><td colspan="5" class="empty-cell">Belum ada observasi pasar publik yang disetujui.</td></tr></tbody></table></div>
     </section>
     <section class="research-grid" id="research">
-      <article class="feature-card"><p class="eyebrow">RISET TERBARU YANG DISETUJUI</p><h2 id="research-title">Belum ada catatan riset yang diterbitkan</h2><p id="research-summary" class="muted">Catatan riset hanya akan ditampilkan setelah peninjauan, pemeriksaan sumber, dan persetujuan publikasi secara eksplisit.</p><a id="research-link" class="text-link hidden" href="#" rel="noopener">Buka catatan riset ↗</a></article>
-      <article class="feature-card thesis-card"><p class="eyebrow">KENDALI TESIS</p><h2>Bukti sebelum narasi</h2><ul><li>Pisahkan data arus dana langsung dari proksi harga dan posisi pasar.</li><li>Catat sumber, waktu observasi, frekuensi, dan kebaruan data.</li><li>Tampilkan bukti pendukung maupun bukti yang berlawanan.</li><li>Jelaskan mekanisme transmisi, jangka waktu, dan kondisi pembatalan tesis.</li></ul></article>
+      <article class="feature-card"><p class="eyebrow" data-i18n="latestResearch">RISET TERBARU YANG DISETUJUI</p><h2 id="research-title">Belum ada catatan riset yang diterbitkan</h2><p id="research-summary" class="muted">Catatan riset hanya akan ditampilkan setelah peninjauan, pemeriksaan sumber, dan persetujuan publikasi secara eksplisit.</p><a id="research-link" class="text-link hidden" href="#" rel="noopener" data-i18n="openResearch">Buka catatan riset ↗</a></article>
+      <article class="feature-card thesis-card"><p class="eyebrow" data-i18n="thesisControl">KENDALI TESIS</p><h2 data-i18n="evidenceFirst">Bukti sebelum narasi</h2><ul><li data-i18n="thesis1">Pisahkan data arus dana langsung dari proksi harga dan posisi pasar.</li><li data-i18n="thesis2">Catat sumber, waktu observasi, frekuensi, dan kebaruan data.</li><li data-i18n="thesis3">Tampilkan bukti pendukung maupun bukti yang berlawanan.</li><li data-i18n="thesis4">Jelaskan mekanisme transmisi, jangka waktu, dan kondisi pembatalan tesis.</li></ul></article>
     </section>
     <section class="section-block" id="methodology">
-      <div class="section-heading"><div><p class="eyebrow">CARA MEMBACA DASBOR INI</p><h2>Metodologi &amp; batasan</h2></div></div>
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="howToRead">CARA MEMBACA DASBOR INI</p><h2 data-i18n="methodTitle">Metodologi &amp; batasan</h2></div></div>
       <div class="method-grid">
-        <article><span class="method-number">01</span><h3>Utamakan arus modal</h3><p>Identifikasi sumber, tujuan, instrumen, periode, dan cakupan arus dana yang terukur sebelum menggunakan proksi harga pasar.</p></article>
-        <article><span class="method-number">02</span><h3>Transmisi ke Emas</h3><p>Jelaskan bagaimana imbal hasil, USD, pendanaan, risiko, serta kondisi permintaan dan penawaran dapat memengaruhi XAUUSD dalam jangka waktu tertentu.</p></article>
-        <article><span class="method-number">03</span><h3>Kualitas bukti</h3><p>Tampilkan timestamp dan kebaruan data. Data tertunda, usang, atau tidak serempak harus diberi label dan tidak boleh dianggap sebagai data langsung.</p></article>
-        <article><span class="method-number">04</span><h3>Bukan sinyal trading</h3><p>Ini adalah dasbor riset, bukan layanan sinyal beli/jual, instruksi eksekusi, atau saran investasi yang dipersonalisasi.</p></article>
+        <article><span class="method-number">01</span><h3 data-i18n="method1Title">Utamakan arus modal</h3><p data-i18n="method1Text">Identifikasi sumber, tujuan, instrumen, periode, dan cakupan arus dana yang terukur sebelum menggunakan proksi harga pasar.</p></article>
+        <article><span class="method-number">02</span><h3 data-i18n="method2Title">Transmisi ke Emas</h3><p data-i18n="method2Text">Jelaskan bagaimana imbal hasil, USD, pendanaan, risiko, serta kondisi permintaan dan penawaran dapat memengaruhi XAUUSD dalam jangka waktu tertentu.</p></article>
+        <article><span class="method-number">03</span><h3 data-i18n="method3Title">Kualitas bukti</h3><p data-i18n="method3Text">Tampilkan timestamp dan kebaruan data. Data tertunda, usang, atau tidak serempak harus diberi label dan tidak boleh dianggap sebagai data langsung.</p></article>
+        <article><span class="method-number">04</span><h3 data-i18n="method4Title">Bukan sinyal trading</h3><p data-i18n="method4Text">Ini adalah dasbor riset, bukan layanan sinyal beli/jual, instruksi eksekusi, atau saran investasi yang dipersonalisasi.</p></article>
       </div>
     </section>
-    <footer class="footer"><div><strong>RISET MAKRO GLOBAL &amp; INTERMARKET</strong><p>Halaman publikasi · XAUUSD merupakan fokus utama riset.</p></div><p id="generated-at">Snapshot dibuat: belum diterbitkan</p></footer>
+    <footer class="footer"><div><strong data-i18n="footerBrand">RISET MAKRO GLOBAL &amp; INTERMARKET</strong><p data-i18n="footerText">Halaman publikasi · XAUUSD merupakan fokus utama riset.</p></div><p id="generated-at">Snapshot dibuat: belum diterbitkan</p></footer>
   </main>
   <noscript><p class="noscript">JavaScript harus diaktifkan untuk memuat snapshot publik yang telah disetujui.</p></noscript>
 </body>
