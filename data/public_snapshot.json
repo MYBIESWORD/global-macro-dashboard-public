@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.1.0",
+  "release_status": "WITHHELD",
+  "research_status": "PUBLIC DATA DISABLED",
+  "research_status_id": "DATA PUBLIK DINONAKTIFKAN SEMENTARA",
+  "research_status_en": "PUBLIC DATA TEMPORARILY DISABLED",
+  "data_status": "UNAVAILABLE",
+  "generated_at_utc": null,
+  "as_of_utc": null,
+  "display_timezone": "Asia/Jakarta (WIB, UTC+7)",
+  "public_note_id": "Seluruh data publik dinonaktifkan sementara. Nilai kosong bukan berarti nol.",
+  "public_note_en": "All public data is temporarily disabled. Blank values do not mean zero.",
+  "approval": {
+    "status": "WITHDRAWN",
+    "scope": "All previous public data withdrawn; no release is authorized."
+  },
+  "pipeline_health": {
+    "overall_status": "DISABLED",
+    "accepted_critical_series": null,
+    "critical_series_count": null
+  },
+  "coverage": {
+    "market_instruments_ok": null,
+    "macro_series_ok": null,
+    "sector_proxy_groups": null
+  },
+  "source_snapshot_times": {},
+  "metrics": {
+    "gold_spot_usd_oz": {"value": null, "unit": "USD/ons"},
+    "dxy": {"value": null, "unit": "index"},
+    "us10y_nominal_pct": {"value": null, "unit": "%"},
+    "us10y_real_pct": {"value": null, "unit": "%"},
+    "vix": {"value": null, "unit": "index"},
+    "gold_etf_flow_usd": {"value": null, "unit": "USD"}
+  },
+  "market_watch": [],
+  "latest_research": null,
+  "release_policy": {
+    "owner_approval_required": true,
+    "standing_owner_approval_for_allowlisted_fields": false,
+    "source_and_timestamp_required": true,
+    "stale_data_must_be_labelled": true,
+    "private_pipeline_data_is_never_synced_automatically": true,
+    "public_data_release_paused": true
+  }
+}
