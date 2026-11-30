@@ -25,7 +25,7 @@
   const dateText = (value) => {
     if (!value) return "belum diterbitkan";
     const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? "timestamp tidak valid" : new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", dateStyle: "long", timeStyle: "short" }).format(date) + " WIB";
+    return Number.isNaN(date.getTime()) ? "timestamp tidak valid" : new Intl.DateTimeFormat(language === "id" ? "id-ID" : "en-US", { timeZone: "Asia/Jakarta", dateStyle: "long", timeStyle: "short" }).format(date) + " WIB";
   };
   const makeCell = (text) => {
     const cell = document.createElement("td");
