@@ -92,8 +92,7 @@
     });
   };
   function renderSnapshot(snapshot) {
-    try {
-      window.currentSnapshot = snapshot;
+    window.currentSnapshot = snapshot;
       const published = snapshot.release_status === "PUBLISHED";
       $("release-pill").textContent = published ? (language === "id" ? "RILIS PUBLIK: SUDAH DITERBITKAN" : "PUBLIC RELEASE: PUBLISHED") : (language === "id" ? "RILIS PUBLIK: BELUM DITERBITKAN" : "PUBLIC RELEASE: NOT PUBLISHED");
       $("release-pill").className = "pill " + (published ? "pill-live" : "pill-hold");
