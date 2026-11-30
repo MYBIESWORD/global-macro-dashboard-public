@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Public release view for Global Macro & Intermarket Research, focused on capital flows and XAUUSD.">
+  <title>Global Macro & Intermarket Research — Public Dashboard</title>
+  <link rel="stylesheet" href="./assets/dashboard.css">
+  <script defer src="./assets/dashboard.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Global Macro Research home">
+      <span class="brand-mark">GM</span>
+      <span><strong>GLOBAL MACRO</strong><small>INTERMARKET RESEARCH</small></span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#overview">Overview</a><a href="#markets">Markets</a><a href="#research">Research</a><a href="#methodology">Methodology</a>
+    </nav>
+    <span class="edition">PUBLIC RELEASE</span>
+  </header>
+  <main class="page-shell">
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <p class="eyebrow">CAPITAL FLOWS · MACRO REGIME · GOLD TRANSMISSION</p>
+        <h1>Global Macro &amp;<br><span>Intermarket Dashboard</span></h1>
+        <p class="intro">A structured research view tracing how liquidity, funding conditions and cross-asset allocation may transmit into Gold (XAUUSD).</p>
+        <div class="hero-meta"><span id="release-pill" class="pill pill-hold">PUBLIC RELEASE: NOT PUBLISHED</span><span id="as-of">As of: not published</span></div>
+      </div>
+      <aside class="hero-panel">
+        <p class="eyebrow">RESEARCH STATUS</p><div id="research-status" class="status-large">Awaiting approved release</div>
+        <p id="release-note" class="muted">No market observations are being presented publicly until a snapshot has passed owner approval and data-quality checks.</p>
+        <div class="panel-rule"></div>
+        <div class="panel-row"><span>Owner approval</span><strong id="approval-status">Pending</strong></div>
+        <div class="panel-row"><span>Data freshness</span><strong id="freshness-status">Not available</strong></div>
+      </aside>
+    </section>
+    <section class="section-block" aria-labelledby="metrics-heading">
+      <div class="section-heading"><div><p class="eyebrow">MARKET PULSE</p><h2 id="metrics-heading">Core indicators</h2></div><p class="section-note">Only approved public snapshot fields appear here. Empty values are intentional, not zero.</p></div>
+      <div id="metric-grid" class="metric-grid" aria-live="polite">
+        <article class="metric-card"><span>Gold spot · XAUUSD</span><strong>—</strong><small>Awaiting public release</small></article>
+        <article class="metric-card"><span>US Dollar · DXY</span><strong>—</strong><small>Awaiting public release</small></article>
+        <article class="metric-card"><span>US 10Y nominal yield</span><strong>—</strong><small>Awaiting public release</small></article>
+        <article class="metric-card"><span>US 10Y real yield</span><strong>—</strong><small>Awaiting public release</small></article>
+        <article class="metric-card"><span>Equity volatility · VIX</span><strong>—</strong><small>Awaiting public release</small></article>
+        <article class="metric-card"><span>Gold ETF flows</span><strong>—</strong><small>Awaiting public release</small></article>
+      </div>
+    </section>
+    <section class="section-block" id="markets">
+      <div class="section-heading"><div><p class="eyebrow">CROSS-ASSET MONITOR</p><h2>Intermarket watchlist</h2></div><p class="section-note">Price, yield, flow and positioning observations are different data types and must not be conflated.</p></div>
+      <div class="table-wrap"><table><thead><tr><th>Instrument / data group</th><th>Latest</th><th>Change</th><th>Freshness</th><th>Source</th></tr></thead><tbody id="market-table"><tr><td colspan="5" class="empty-cell">No approved public market observations yet.</td></tr></tbody></table></div>
+    </section>
+    <section class="research-grid" id="research">
+      <article class="feature-card"><p class="eyebrow">LATEST APPROVED RESEARCH</p><h2 id="research-title">No public research note released</h2><p id="research-summary" class="muted">A research note will appear here only after review, source checks and explicit publication approval.</p><a id="research-link" class="text-link hidden" href="#" rel="noopener">Open research note ↗</a></article>
+      <article class="feature-card thesis-card"><p class="eyebrow">THESIS CONTROL</p><h2>Evidence before narrative</h2><ul><li>Separate direct flows from price and positioning proxies.</li><li>Record source, observation time, frequency and freshness.</li><li>Show supporting evidence and counter-evidence.</li><li>State transmission mechanism, horizon and invalidation.</li></ul></article>
+    </section>
+    <section class="section-block" id="methodology">
+      <div class="section-heading"><div><p class="eyebrow">HOW TO READ THIS DASHBOARD</p><h2>Methodology &amp; guardrails</h2></div></div>
+      <div class="method-grid">
+        <article><span class="method-number">01</span><h3>Capital flows first</h3><p>Identify source, destination, instrument, period and coverage of measured flows before using market-price proxies.</p></article>
+        <article><span class="method-number">02</span><h3>Transmission to Gold</h3><p>Explain how yields, USD, funding, risk and demand/supply conditions can affect XAUUSD over a defined horizon.</p></article>
+        <article><span class="method-number">03</span><h3>Evidence quality</h3><p>Show timestamps and freshness. Delayed, stale or asynchronous observations must be labelled, not treated as live.</p></article>
+        <article><span class="method-number">04</span><h3>No trading signals</h3><p>This is a research dashboard, not a buy/sell signal service, execution instruction or personalized investment advice.</p></article>
+      </div>
+    </section>
+    <footer class="footer"><div><strong>GLOBAL MACRO &amp; INTERMARKET RESEARCH</strong><p>Public release surface · XAUUSD is the primary research focus.</p></div><p id="generated-at">Snapshot generated: not published</p></footer>
+  </main>
+  <noscript><p class="noscript">JavaScript is required to load the approved public snapshot.</p></noscript>
+</body>
+</html>
