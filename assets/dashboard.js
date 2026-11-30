@@ -7,7 +7,7 @@
   const dateText = (value) => {
     if (!value) return "belum diterbitkan";
     const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? "timestamp tidak valid" : new Intl.DateTimeFormat("id-ID", { timeZone: "UTC", dateStyle: "long", timeStyle: "short" }).format(date) + " UTC";
+    return Number.isNaN(date.getTime()) ? "timestamp tidak valid" : new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", dateStyle: "long", timeStyle: "short" }).format(date) + " WIB";
   };
   const makeCell = (text) => {
     const cell = document.createElement("td");
@@ -34,7 +34,7 @@
       const value = document.createElement("strong");
       value.textContent = metric.value === null || metric.value === undefined ? "—" : fmt(metric.value, digits);
       const note = document.createElement("small");
-      note.textContent = metric.value === null || metric.value === undefined ? "Menunggu rilis publik" : (metric.unit || unit) + " · " + (metric.freshness || "kebaruan data belum diketahui");
+      note.textContent = metric.value === null || metric.value === undefined ? (metric.freshness || "Belum tersedia") : (metric.unit || unit) + " · " + (metric.freshness || "kebaruan data belum diketahui");
       card.append(name, value, note);
       grid.append(card);
     });
@@ -84,7 +84,7 @@
       $("research-status").textContent = published ? (snapshot.research_status || "Snapshot telah diterbitkan") : "Menunggu persetujuan publikasi";
       $("release-note").textContent = snapshot.public_note || "Belum ada observasi pasar yang ditampilkan kepada publik sebelum snapshot mendapat persetujuan pemilik dan lolos pemeriksaan kualitas data.";
       $("approval-status").textContent = snapshot.approval && snapshot.approval.status === "APPROVED" ? "Disetujui" : "Menunggu";
-      $("freshness-status").textContent = snapshot.data_status === "FRESH" ? "Terkini" : "Belum tersedia";
+      $("freshness-status").textContent = snapshot.data_status === "FRESH" ? "Terkini" : (snapshot.data_status === "DELAYED" ? "Tertunda · snapshot historis" : "Belum tersedia");
       $("as-of").textContent = "Data per: " + dateText(snapshot.as_of_utc);
       $("generated-at").textContent = "Snapshot dibuat: " + dateText(snapshot.generated_at_utc);
       renderMetrics(snapshot.metrics || {});
